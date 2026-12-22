@@ -1,0 +1,54 @@
+<Window x:Class="CoordinateAssistant.Desktop.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:CoordinateAssistant.Desktop" Title="Coordinate Assistant" Style="{StaticResource {x:Type Window}}" Width="1020" Height="850" MinWidth="780" MinHeight="620" Topmost="{Binding AlwaysOnTop}" UseLayoutRounding="True">
+ <Window.Resources>
+  <BooleanToVisibilityConverter x:Key="Visible"/>
+  <DataTemplate x:Key="NumberField">
+   <StackPanel><TextBlock Text="{Binding Label}"/>
+    <TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{Binding Label}">
+     <TextBox.Style><Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}"><Style.Triggers><DataTrigger Binding="{Binding HasError}" Value="True"><Setter Property="BorderBrush" Value="#D14646"/><Setter Property="BorderThickness" Value="2"/></DataTrigger></Style.Triggers></Style></TextBox.Style>
+    </TextBox><TextBlock Text="{Binding Error}" Visibility="{Binding HasError, Converter={StaticResource Visible}}" Foreground="#D14646" FontSize="11" TextWrapping="Wrap" MaxWidth="220"/>
+   </StackPanel>
+  </DataTemplate>
+ </Window.Resources>
+ <Grid Margin="16,10">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,8"><TextBlock Text="Coordinate Assistant" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center"/>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><CheckBox Content="{Binding PinLabel}" IsChecked="{Binding AlwaysOnTop}" ToolTip="最前面表示 (F4)"/><ComboBox ItemsSource="{Binding Themes}" SelectedIndex="{Binding Theme}" AutomationProperties.Name="テーマ"/></StackPanel>
+  </DockPanel>
+  <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8"><ComboBox ItemsSource="{Binding Modes}" SelectedIndex="{Binding Mode}" Width="145" AutomationProperties.Name="動作モード"/><ComboBox ItemsSource="{Binding Systems}" SelectedIndex="{Binding System}" Width="180" AutomationProperties.Name="座標系"/><Button Content="履歴 (Ctrl+H)" Command="{Binding ToggleHistoryCommand}"/></StackPanel>
+  <Grid Grid.Row="2">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="380"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="0,0,6,0">
+     <GroupBox Header="基準矩形"><StackPanel>
+      <UniformGrid Columns="2"><ContentControl x:Name="ReferenceXContent" Content="{Binding X}" ContentTemplate="{StaticResource NumberField}"/><ContentControl Content="{Binding Y}" ContentTemplate="{StaticResource NumberField}"/><ContentControl Content="{Binding Width}" ContentTemplate="{StaticResource NumberField}"/><ContentControl Content="{Binding Height}" ContentTemplate="{StaticResource NumberField}"/></UniformGrid>
+      <TextBlock Text="入力座標の位置" Margin="0,5,0,2"/><local:AnchorSelector Selected="{Binding InputAnchor}" AutomationProperties.Name="入力アンカー"/>
+      <TextBlock Text="取得 / 配置先の位置" Margin="0,10,0,2"/><local:AnchorSelector Selected="{Binding TargetAnchor}" AutomationProperties.Name="対象アンカー"/>
+     </StackPanel></GroupBox>
+     <GroupBox Header="配置矩形" Visibility="{Binding IsPlacement, Converter={StaticResource Visible}}"><StackPanel>
+      <UniformGrid Columns="2"><ContentControl Content="{Binding PlacementWidth}" ContentTemplate="{StaticResource NumberField}"/><ContentControl Content="{Binding PlacementHeight}" ContentTemplate="{StaticResource NumberField}"/></UniformGrid>
+      <TextBlock Text="位置合わせする点" Margin="0,5,0,2"/><local:AnchorSelector Selected="{Binding AlignmentAnchor}" AutomationProperties.Name="位置合わせアンカー"/>
+      <TextBlock Text="出力する点" Margin="0,10,0,2"/><local:AnchorSelector Selected="{Binding OutputAnchor}" AutomationProperties.Name="出力アンカー"/>
+     </StackPanel></GroupBox>
+     <GroupBox Header="オフセット（選択中の座標系）"><UniformGrid Columns="2"><ContentControl Content="{Binding OffsetX}" ContentTemplate="{StaticResource NumberField}"/><ContentControl Content="{Binding OffsetY}" ContentTemplate="{StaticResource NumberField}"/></UniformGrid></GroupBox>
+    </StackPanel>
+   </ScrollViewer>
+   <Grid Grid.Column="2"><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <local:PreviewControl x:Name="Preview"/>
+    <StackPanel Grid.Row="1"><Button Content="全体表示" HorizontalAlignment="Right" Click="FitClick"/><TextBlock Text="{Binding TargetText}" TextWrapping="Wrap" Margin="2,3" Visibility="{Binding IsPlacement, Converter={StaticResource Visible}}"/></StackPanel>
+   </Grid>
+   <Border Grid.ColumnSpan="3" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="12" Visibility="{Binding HistoryVisible, Converter={StaticResource Visible}}">
+    <DockPanel><StackPanel DockPanel.Dock="Top" Orientation="Horizontal"><TextBlock Text="計算履歴 · 最大100件" FontSize="17" Margin="0,4,15,6"/><Button Content="閉じる" Command="{Binding ToggleHistoryCommand}"/></StackPanel>
+     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal"><Button Content="入力を復元" Command="{Binding RestoreCommand}"/><Button Content="個別削除" Command="{Binding DeleteCommand}"/><Button Content="すべて削除" Command="{Binding ClearHistoryCommand}"/></StackPanel>
+     <ListBox ItemsSource="{Binding History}" SelectedItem="{Binding SelectedHistory}" DisplayMemberPath="Summary" Background="{DynamicResource SurfaceBrush}" Foreground="{DynamicResource TextBrush}" ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+    </DockPanel>
+   </Border>
+  </Grid>
+  <Border Grid.Row="3" Padding="10" Margin="0,10,0,0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Background="{DynamicResource SurfaceBrush}">
+   <StackPanel><TextBlock Text="{Binding OutputLabel}" FontWeight="SemiBold"/><UniformGrid Columns="2"><StackPanel><TextBlock Text="RESULT X" FontSize="11" Margin="0,5,0,0"/><TextBox Text="{Binding ResultX, Mode=OneWay}" IsReadOnly="True" FontSize="24" FontFamily="Consolas" HorizontalScrollBarVisibility="Auto" AutomationProperties.Name="結果 X"/></StackPanel><StackPanel><TextBlock Text="RESULT Y" FontSize="11" Margin="0,5,0,0"/><TextBox Text="{Binding ResultY, Mode=OneWay}" IsReadOnly="True" FontSize="24" FontFamily="Consolas" HorizontalScrollBarVisibility="Auto" AutomationProperties.Name="結果 Y"/></StackPanel></UniformGrid>
+    <WrapPanel><Button Content="X をコピー" Command="{Binding CopyXCommand}"/><Button Content="Y をコピー" Command="{Binding CopyYCommand}"/><Button Content="XY をコピー" Command="{Binding CopyBothCommand}" ToolTip="Ctrl+Shift+C"/><ComboBox ItemsSource="{Binding CopyFormats}" SelectedIndex="{Binding CopyFormat}" AutomationProperties.Name="コピー形式"/><Button Content="履歴に保存" Command="{Binding SaveHistoryCommand}" ToolTip="Ctrl+S"/></WrapPanel>
+    <TextBlock Text="{Binding Error}" Foreground="#D14646" TextWrapping="Wrap"/>
+   </StackPanel>
+  </Border>
+  <DockPanel Grid.Row="4" Margin="0,7,0,0"><Button DockPanel.Dock="Right" Content="リセット" Command="{Binding ResetCommand}" ToolTip="Ctrl+R"/><TextBlock Text="{Binding Status}" TextWrapping="Wrap" VerticalAlignment="Center"/></DockPanel>
+ </Grid>
+</Window>

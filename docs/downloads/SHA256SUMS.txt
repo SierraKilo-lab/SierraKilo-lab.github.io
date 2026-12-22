@@ -1,0 +1,11 @@
+d29d48c89cb0d1e0eda57579de3bb85099a27153e5d4be9ec85307bf4681848e  clippop/ClipPop-source.zip
+757683a8fa4af9d4410816ba96e5a9b87e2b5fdfb0a670b52274d8619aaebb60  clippop/ClipPop-windows.zip
+4d52c0ad521af5a922b7b2d24c11bca993219dc8df498f2efaab7cf71e2b9de8  coordinate-assistant/CoordinateAssistant-1.0.0-source.zip
+85eaa9748c5b244c815550a8ca72e7025772f877768f392e8b5addcacba03005  coordinate-assistant/CoordinateAssistant-1.0.0-win-x64.zip
+f52b3b0f24f17670195d4661ba4a93fb2dde7b3b0145406be33815ab0c0df74e  markdown-trainer/Markdown-Trainer.zip
+a1045a5c9e74e80cb76126fddc58bfc5598bd41157d34d1b6006f94787df5306  redacter/Redacter-1.0.0-source.zip
+7c97558f113a49798bdab60986928d7e8977d3aef4165543860f101d02f0fb23  redacter/Redacter-1.0.0-win-x64.zip
+69164f599b50ed361a67796458ec708b23ffd394942a7325c7d5406d6ce83ef7  redacter/Redacter-1.1.0-source.zip
+eb78348f420556fc60827d6262ed9c374999bf8c42d2557564597d201bf12ff0  redacter/Redacter-1.1.0-win-x64.zip
+1c485d2d81f04adfb65897cb9f6da7d4bb06b2cf1badec96b32f5a51756a346a  redacter/Redacter-1.2.1-source.zip
+940e6bda8a4a10d51a7f50c45929fd1b7ff93e4a74912bebb87778a03c66b51e  redacter/Redacter-1.2.1-win-x64.zip

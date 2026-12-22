@@ -1,0 +1,32 @@
+site_name: SierraKilo Lab
+site_description: 研究のメモと自作ツールの置き場。
+
+theme:
+  name: mkdocs
+  locale: ja
+
+markdown_extensions:
+  - tables
+  - fenced_code
+
+nav:
+  - Home: index.md
+  - Lab:
+      - 概要: lab/index.md
+      - 環境構築:
+          - はじめに: lab/setup/index.md
+          - Python: lab/setup/python.md
+          - WSL2: lab/setup/wsl2.md
+          - Ubuntu: lab/setup/ubuntu.md
+          - OpenFOAM: lab/setup/openfoam.md
+          - ParaView: lab/setup/paraview.md
+          - FreeCAD: lab/setup/freecad.md
+          - CfdOF: lab/setup/cfdof.md
+          - Visual Studio Code: lab/setup/vscode.md
+          - VS Code WSL: lab/setup/vscode-wsl.md
+  - Projects:
+      - 一覧: projects/index.md
+      - Redacter: projects/redacter.md
+      - Markdown Trainer: projects/markdown-trainer.md
+      - Coordinate Assistant: projects/coordinate-assistant.md
+      - ClipPop: projects/clippop.md
