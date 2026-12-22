@@ -1,4 +1,5 @@
 site_name: SierraKilo Lab
+site_url: https://sierrakilo-lab.github.io/
 site_description: 研究のメモと自作ツールの置き場。
 
 theme:
